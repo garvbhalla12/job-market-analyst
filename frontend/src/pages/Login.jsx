@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import AuthShell from '../components/common/AuthShell';
 import Field from '../components/common/Field';
@@ -12,8 +12,6 @@ import { getErrorMessage } from '../utils/errors';
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
-  const redirectTo = location.state?.from?.pathname || '/dashboard';
 
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -35,7 +33,7 @@ export default function Login() {
     setSubmitting(true);
     try {
       await login({ email: form.email.trim(), password: form.password });
-      navigate(redirectTo, { replace: true });
+      navigate('/assistant', { replace: true });
     } catch (err) {
       setServerError(getErrorMessage(err));
     } finally {

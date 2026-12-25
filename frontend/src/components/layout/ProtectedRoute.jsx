@@ -15,6 +15,6 @@ export function ProtectedRoute() {
 export function PublicOnlyRoute() {
   const { status } = useAuth();
   if (status === 'loading') return <FullScreenLoader label="Loading…" />;
-  if (status === 'authenticated') return <Navigate to="/dashboard" replace />;
+  if (status === 'authenticated') return <Navigate to="/assistant" replace />;
   return <Outlet />;
 }

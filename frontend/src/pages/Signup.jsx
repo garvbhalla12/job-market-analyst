@@ -34,7 +34,7 @@ export default function Signup() {
     try {
       // Creates the account, then signs in with the same credentials.
       await signup({ full_name: form.full_name.trim(), email: form.email.trim(), password: form.password });
-      navigate('/dashboard', { replace: true });
+      navigate('/assistant', { replace: true });
     } catch (err) {
       setServerError(getErrorMessage(err));
     } finally {
